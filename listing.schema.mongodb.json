@@ -1,0 +1,47 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "Service marketplace listing",
+    "description": "Validation schema for fictional practice listings. Price is a positive numeric practice value; source does not specify currency.",
+    "required": [
+      "listing_id",
+      "provider",
+      "category",
+      "price",
+      "status"
+    ],
+    "properties": {
+      "listing_id": {
+        "bsonType": "string",
+        "description": "Synthetic identifier; preserve as text",
+        "pattern": "^LISTING-[0-9]{4}$"
+      },
+      "provider": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "category": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "price": {
+        "bsonType": [
+          "int",
+          "long",
+          "double",
+          "decimal"
+        ],
+        "minimum": 0.01
+      },
+      "status": {
+        "bsonType": "string",
+        "enum": [
+          "open",
+          "pending",
+          "closed"
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,PASS: 24 records accepted; all records satisfy schema and dataset checks,PASS,PASS,evidence/validation-run.txt — T01
+T02,Missing or empty input,REJECT: empty list is not a valid dataset,REJECTED: input must be a non-empty list of listing records,PASS,evidence/validation-run.txt — T02
+T03,Constraint violation,REJECT: price 0 violates positive-price rule,REJECTED: price must be a positive number,PASS,evidence/validation-run.txt — T03
